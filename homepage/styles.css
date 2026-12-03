@@ -551,3 +551,4 @@ body:not(.season-xmas) .xmas-only{display:none!important}
 @media (max-width:900px){.patina-wrap{min-height:0;height:auto;aspect-ratio:4/4.4}.lifetime li{grid-template-columns:70px 1fr}}
 @media (max-width:860px){.hero-xmas .hx-copy h1{font-size:clamp(2.3rem,11vw,3.4rem)}}
 @media (max-width:860px){.patina-wrap{aspect-ratio:4/3.6}.patina-wrap img{object-position:72% 45%}.patina-copy h2{font-size:clamp(1.7rem,7.4vw,2.3rem)}}
+.site-header .logo-tag{z-index:6}.site-header .stitch{z-index:1}
