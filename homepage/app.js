@@ -1,14 +1,14 @@
 // Products: titles, prices, colors and in-stock status pulled from Saddleback Shopify (Dec 2, 2026)
 const COLORS = { 'Tobacco':'#a8642c', 'Chestnut':'#7a3f1d', 'Dark Coffee Brown':'#3e2518', 'Black':'#1a1a1a', 'Clay':'#b8875a', 'Old Veg':'#c99a62' };
 const PRODUCTS = [
-  { t:'Front Pocket Briefcase', p:679, img:'p_fpb-1', alt:'p_fpb-0', c:['Tobacco','Chestnut','Dark Coffee Brown','Black'], tags:['bag'], badge:'Best Seller', dave:true, m:'Fits a 15" laptop + a week of files' },
-  { t:'Tank Backpack', p:579, img:'l_tank-17', alt:'l_tank-16', c:['Tobacco','Chestnut','Dark Coffee Brown','Black'], tags:['bag'], m:'The legend. Hauls everything.' },
-  { t:'Small Front Pocket Backpack', p:449, img:'p_sfpbp-0', alt:'l_sfpb-3', c:['Tobacco','Chestnut','Dark Coffee Brown'], tags:['bag','new'], badge:'New', m:'Finally!!! The compact one.' },
-  { t:'Fourteener Thin Briefcase', p:379, img:'l_fourteener-2', alt:'l_fourteener-21', c:['Tobacco','Chestnut','Dark Coffee Brown','Black','Clay','Old Veg'], tags:['bag'], m:'Slim enough for the boardroom' },
-  { t:'Deep Pocket Backpack', p:599, img:'l_deep-11', alt:'l_deep-10', c:['Tobacco','Chestnut','Dark Coffee Brown'], tags:['bag'], m:'Opens wide like a doctor\'s bag' },
-  { t:'12" Drawstring Backpack', p:299, img:'l_draw-2', alt:'l_draw-7', c:['Tobacco','Dark Coffee Brown','Black'], tags:['bag','small'], m:'Light, simple, goes anywhere' },
-  { t:'Everyday Purse', p:249, img:'p_purse2-0', alt:'l_purse-7', c:['Tobacco','Dark Coffee Brown','Black'], tags:['bag','small'], badge:'Love41', m:'Classic doctor-bag silhouette' },
-  { t:'Medium Bifold Wallet', p:89, img:'l_bifold-6', alt:'l_bifold-10', c:['Tobacco','Chestnut','Dark Coffee Brown','Black'], tags:['small'], m:'Pigskin lined. Thin. Tough.' },
+  { t:'Front Pocket Briefcase', r:121, p:679, img:'p_fpb-1', alt:'p_fpb-0', c:['Tobacco','Chestnut','Dark Coffee Brown','Black'], tags:['bag'], badge:'Best Seller', dave:true, m:'Fits 17″ laptops · Hidden pockets · False bottom' },
+  { t:'Tank Backpack', r:101, p:579, img:'l_tank-17', alt:'l_tank-16', c:['Tobacco','Chestnut','Dark Coffee Brown','Black'], tags:['bag'], m:'Fits 17″ laptops · Laptop and tablet sleeves' },
+  { t:'Small Front Pocket Backpack', r:3, p:449, img:'p_sfpbp-0', alt:'l_sfpb-3', c:['Tobacco','Chestnut','Dark Coffee Brown'], tags:['bag','new'], badge:'New', m:'Finally!!! Our compact everyday pack' },
+  { t:'Fourteener Thin Briefcase', r:132, p:379, img:'l_fourteener-2', alt:'l_fourteener-21', c:['Tobacco','Chestnut','Dark Coffee Brown','Black','Clay','Old Veg'], tags:['bag'], m:'Fits a 14″ MacBook Pro · Slim profile' },
+  { t:'Deep Pocket Backpack', r:40, p:599, img:'l_deep-11', alt:'l_deep-10', c:['Tobacco','Chestnut','Dark Coffee Brown'], tags:['bag'], m:'Opens wide · Fits overhead and under the seat' },
+  { t:'12" Drawstring Backpack', r:13, p:299, img:'l_draw-2', alt:'l_draw-7', c:['Tobacco','Dark Coffee Brown','Black'], tags:['bag','small'], m:'Fits a 14″ MacBook Pro · Tumbled leather' },
+  { t:'Everyday Purse', r:15, p:249, img:'p_purse2-0', alt:'l_purse-7', c:['Tobacco','Dark Coffee Brown','Black'], tags:['bag','small'], badge:'Love41', m:'Tumbled leather · Key clip inside' },
+  { t:'Medium Bifold Wallet', r:390, p:89, img:'l_bifold-6', alt:'l_bifold-10', c:['Tobacco','Chestnut','Dark Coffee Brown','Black'], tags:['small'], m:'RFID blocking · Pigskin lined' },
 ];
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
@@ -19,16 +19,19 @@ grid.innerHTML = PRODUCTS.map((x,i) => `
   <article class="card" data-tags="${x.tags.join(' ')}">
     <div class="media">
       ${x.badge ? `<span class="badge ${x.badge==='New'?'new':''}">${x.badge}</span>` : ''}
-      ${x.dave ? `<span class="dave">Dave's pick</span>` : ''}
+      ${x.dave ? `<span class="dave">Dave’s pick</span>` : ''}
       <img src="img/${x.img}.jpg" alt="${x.t}" loading="lazy">
       <img class="alt" src="img/${x.alt}.jpg" alt="" loading="lazy">
       <button class="quick" data-i="${i}">Quick Add · ${x.c[0]}</button>
     </div>
     <div class="info">
-      <div><h3>${x.t}</h3><p class="meta">${x.m}</p>
+      <h3>${x.t}</h3>
+      <p class="rating">${x.r>=10?`<span class="stars">★★★★★</span> ${x.r.toLocaleString()} reviews`:`<span class="fresh">Just released</span>`}</p>
+      <p class="meta">${x.m}</p>
+      <div class="buy-row">
         <div class="swatches">${x.c.map((c,j)=>`<span class="sw ${j===0?'on':''}" title="${c}" data-c="${c}" style="background:${COLORS[c]}"></span>`).join('')}</div>
+        <span class="price">$${x.p}<small class="per-year">$${(x.p/100).toFixed(2)} a year*</small></span>
       </div>
-      <span class="price">$${x.p}<small class="per-year">$${(x.p/100).toFixed(2)}/yr*</small></span>
     </div>
   </article>`).join('');
 
@@ -50,7 +53,7 @@ $$('.tab').forEach(tab => tab.addEventListener('click', () => {
 let cart = 0;
 function addToCart(name){
   cart++; const b = $('#cartCount'); b.textContent = cart; b.classList.add('bump'); setTimeout(()=>b.classList.remove('bump'),300);
-  toast(`Added: ${name}. Good choice. Your grandkids thank you.`);
+  toast(`Added: ${name}. Your grandkids thank you.`);
 }
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600); }
 
@@ -59,30 +62,32 @@ addEventListener('scroll', () => $('#header').classList.toggle('scrolled', scrol
 
 // Bag finder
 const QUESTIONS = [
-  { q:'Where is it going most days?', o:[['💼','The office','Meetings, commutes, coffee shops'],['✈️','Travel','Airports, hotels, weekends away'],['🌲','Outdoors','Trails, safaris, the back 40'],['☕','Everywhere','A little bit of everything']] },
-  { q:'What are you hauling?', o:[['💻','Laptop + files','The full work kit'],['🧳','A weekend\'s worth','Clothes, gear, the works'],['🔑','Just the essentials','Phone, wallet, keys, book']] },
-  { q:'How do you like to carry?', o:[['🎒','On my back','Hands free'],['👜','Shoulder or hand','Classic and polished']] },
+  { q:'Where is it going most days?', o:[['brief','The office','Meetings, commutes, coffee shops'],['plane','Travel','Airports, hotels, weekends away'],['tree','Outdoors','Trails, safaris, the back 40'],['cup','Everywhere','A little bit of everything']] },
+  { q:'What are you hauling?', o:[['laptop','Laptop + files','The full work kit'],['bag','A weekend’s worth','Clothes, gear, the works'],['key','Just the essentials','Phone, wallet, keys, book']] },
+  { q:'How do you like to carry?', o:[['pack','On my back','Hands free'],['hand','Shoulder or hand','Classic and polished']] },
 ];
 const RESULTS = {
   officeback:3, officehand:0, travelback:1, travelhand:0, outdoorsback:1, outdoorshand:4, everywhereback:2, everywherehand:6,
   essentialsback:5, essentialshand:6, laptophand:0, laptopback:2,
 };
 const WHY = {
-  0:'Room for a 15" laptop and a week of paperwork, with front pockets that make digging around a thing of the past. Our best seller for a reason.',
+  0:'Fits a 17″ laptop, with hidden pockets behind the front pockets and a false bottom. Our best seller for a reason.',
   1:'The bag that built the legend. Swallows a weekend of gear and still looks better after a decade of airports.',
-  2:'Everything you loved about our backpacks in a size that works every single day. Fits a laptop without the bulk.',
-  3:'Slim, sharp and tough as nails. Laptop, charger, notebook and done. Looks great in a suit or jeans.',
-  4:'Opens wide like a doctor\'s bag so you can actually see your gear. Built for rough country.',
+  2:'Everything people love about our backpacks, in a size that works every single day.',
+  3:'Slim, sharp and tough as nails. Fits a 14″ MacBook Pro and looks right in a suit or jeans.',
+  4:'Opens wide so you can actually see your gear, and fits in the overhead bin or under the seat.',
   5:'Light, simple and ready for anything. The easiest way to start your Saddleback collection.',
   6:'The everyday carry that goes from work to dinner. Classic shape, ridiculously tough.',
 };
+const sv=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
+const ICON={brief:sv('<rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V5h6v2M3 12h18"/>'),plane:sv('<path d="M2 13l20-8-6 16-3-7z"/><path d="M13 14l-4 3"/>'),tree:sv('<path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/>'),cup:sv('<path d="M4 9h13v5a5 5 0 01-5 5H9a5 5 0 01-5-5z"/><path d="M17 11h1.5a2 2 0 010 4H17M8 3v3M12 3v3"/>'),laptop:sv('<rect x="5" y="5" width="14" height="10" rx="1"/><path d="M2 19h20"/>'),bag:sv('<rect x="4" y="8" width="16" height="12" rx="1.5"/><path d="M9 8V5h6v3M4 13h16"/>'),key:sv('<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2"/>'),pack:sv('<path d="M7 8a5 5 0 0110 0v12H7z"/><path d="M9 14h6v4H9zM10 3h4"/>'),hand:sv('<path d="M5 10h14l-1.5 10h-11z"/><path d="M9 10V7a3 3 0 016 0v3"/>')};
 let step=0, answers=[];
 function renderFinder(){
   const body=$('#finderBody'); $('#finderBar').style.width = (step/QUESTIONS.length*100)+'%';
   if(step < QUESTIONS.length){
     const Q=QUESTIONS[step];
     body.innerHTML = `<p class="q-step">Question ${step+1} of ${QUESTIONS.length}</p><h3 class="q-title">${Q.q}</h3>
-      <div class="opts">${Q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="ico">${o[0]}</span><span><b>${o[1]}</b><small>${o[2]}</small></span></button>`).join('')}</div>`;
+      <div class="opts">${Q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="ico">${ICON[o[0]]}</span><span><b>${o[1]}</b><small>${o[2]}</small></span></button>`).join('')}</div>`;
     $$('.opt',body).forEach(b=>b.onclick=()=>{answers.push(+b.dataset.i); step++; renderFinder();});
   } else {
     const where=['office','travel','outdoors','everywhere'][answers[0]], what=answers[1], how=answers[2]===0?'back':'hand';
@@ -102,10 +107,10 @@ renderFinder();
 // Anatomy hotspots
 const PARTS = [
   ['Full-grain leather','The thickest, toughest outer layer of the hide. Nothing sanded off, nothing glued together. It scratches, scars and gets better looking every year.'],
-  ['No zippers. Ever.','Zippers are the first thing to fail on a bag. So we left them off. Straps and buckles don\'t blow out halfway through a trip.'],
-  ['Heavy-duty polyester thread','The same kind of thread used to stitch sails. Stronger than nylon and won\'t rot when it gets wet.'],
-  ['Pigskin lining','Pigskin is one of the most durable linings there is. It won\'t tear or fray like fabric, so the inside lasts as long as the outside.'],
-  ['Solid hardware','Heavy buckles and rivets instead of plastic clips or magnets. Nothing in here is designed to wear out.'],
+  ['No zippers. Ever.','Zippers are the first thing to fail on a bag. So we left them off. Straps and buckles don’t blow out halfway through a trip.'],
+  ['Marine-grade polyester thread','Industrial thread built for life on the water, so rain, sweat and years of use don’t wear it down.'],
+  ['Pigskin lining','Pigskin is one of the most durable linings there is. It won’t tear or fray like fabric, so the inside lasts as long as the outside.'],
+  ['Custom stainless steel hardware','Stainless buckles and rivets instead of plastic clips or magnets. Nothing in here is designed to wear out.'],
 ];
 $$('.hotspot').forEach(h => h.addEventListener('click', () => {
   $$('.hotspot').forEach(x=>x.classList.remove('active')); h.classList.add('active');
@@ -129,6 +134,13 @@ pw.addEventListener('pointermove',e=>drag&&setP(e.clientX));
 pw.addEventListener('pointerup',()=>drag=false);
 
 // Strategy notes
-let n=0; $$('[data-note]').forEach(el => { n++; const b=document.createElement('div'); b.className='note-badge'; b.innerHTML=`<b>${n}</b>${el.dataset.note}`; el.appendChild(b); });
+let n=0; $$('[data-note]').forEach(el => { n++; const b=document.createElement('div'); b.className='note-badge'; b.innerHTML=`<b>${n}</b>${el.dataset.note.replace(/(\w)'(\w)/g,'$1’$2').replace(/'([^']*)'/g,'‘$1’')}`; el.appendChild(b); });
 $('#notesToggle').addEventListener('click', e => { const on=document.body.classList.toggle('notes-on'); e.currentTarget.setAttribute('aria-pressed',on);
   e.currentTarget.innerHTML = `<span class="dot"></span> ${on?'Hide':'Show'} strategy notes`; });
+
+// Typographic polish: keep the last two words of headings and key copy together (no orphans)
+function noOrphan(el){ if(el.dataset.no) return; el.dataset.no=1; const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let last=null,n; while(n=w.nextNode()) if(n.data.trim()) last=n;
+  if(!last) return; const t=last.data.replace(/\s+$/,''); const i=t.lastIndexOf(' '); if(i>0 && t.length-i<16) last.data=t.slice(0,i)+'\u00A0'+t.slice(i+1)+last.data.slice(t.length); }
+const orphanSel='h2,h3:not(.card h3),h4,blockquote,.lead,.hero-sub,.story-copy p,.mission-copy p,.mlb-copy p,.gift-hero-copy p,.club p,.anatomy-detail p';
+$$(orphanSel).forEach(noOrphan);
+new MutationObserver(()=>$$('#finderBody h3,#finderBody p,#anatomyDetail h4,#anatomyDetail p').forEach(noOrphan)).observe(document.body,{childList:true,subtree:true});
