@@ -126,13 +126,6 @@ const io = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting
 }), { threshold:.5 });
 $$('[data-count]').forEach(el=>io.observe(el));
 
-// Patina slider
-const pw=$('#patina'), pn=$('#patinaNew'), ph=$('#patinaHandle'); let drag=false;
-function setP(x){ const r=pw.getBoundingClientRect(); const pct=Math.max(2,Math.min(98,(x-r.left)/r.width*100)); pn.style.clipPath=`inset(0 ${100-pct}% 0 0)`; ph.style.left=pct+'%'; }
-pw.addEventListener('pointerdown',e=>{drag=true;setP(e.clientX);pw.setPointerCapture(e.pointerId)});
-pw.addEventListener('pointermove',e=>drag&&setP(e.clientX));
-pw.addEventListener('pointerup',()=>drag=false);
-
 // Strategy notes
 let n=0; $$('[data-note]').forEach(el => { n++; const b=document.createElement('div'); b.className='note-badge'; b.innerHTML=`<b>${n}</b>${el.dataset.note.replace(/(\w)'(\w)/g,'$1’$2').replace(/'([^']*)'/g,'‘$1’')}`; el.appendChild(b); });
 $('#notesToggle').addEventListener('click', e => { const on=document.body.classList.toggle('notes-on'); e.currentTarget.setAttribute('aria-pressed',on);
