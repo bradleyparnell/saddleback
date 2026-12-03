@@ -144,3 +144,13 @@ function noOrphan(el){ if(el.dataset.no) return; el.dataset.no=1; const w=docume
 const orphanSel='h2,h3:not(.card h3),h4,blockquote,.lead,.hero-sub,.story-copy p,.mission-copy p,.mlb-copy p,.gift-hero-copy p,.club p,.anatomy-detail p';
 $$(orphanSel).forEach(noOrphan);
 new MutationObserver(()=>$$('#finderBody h3,#finderBody p,#anatomyDetail h4,#anatomyDetail p').forEach(noOrphan)).observe(document.body,{childList:true,subtree:true});
+
+// Season preview toggle
+const TICK={xmas:'Leather Christmas stockings are back for the season',ever:'Gifts that outlive the wrapping paper'};
+$$('.season-toggle button').forEach(b=>b.addEventListener('click',()=>{
+  $$('.season-toggle button').forEach(x=>x.classList.toggle('on',x===b));
+  document.body.classList.toggle('season-xmas',b.dataset.s==='xmas');
+  $$('.ticker .hl').forEach(h=>h.textContent=TICK[b.dataset.s]);
+  scrollTo({top:0,behavior:'smooth'});
+}));
+$$('.ticker .hl').forEach(h=>h.textContent=TICK.xmas);

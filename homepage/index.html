@@ -10,10 +10,12 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/900.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/500-italic.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat/700.css">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="season-xmas">
 
 <!-- Strategy note toggle -->
-<button class="notes-toggle" id="notesToggle" aria-pressed="false"><span class="dot"></span> Show strategy notes</button>
+<div class="preview-bar"><span class="pb-label">Concept preview</span>
+<div class="season-toggle" role="group" aria-label="Preview season"><button data-s="xmas" class="on">Christmas</button><button data-s="ever">Year-round</button></div>
+<button class="notes-toggle" id="notesToggle" aria-pressed="false"><span class="dot"></span> Show strategy notes</button></div>
 
 <!-- 1. Announcement ticker -->
 <div class="ticker" data-note="Brand promises on a loop. The old header tagline becomes a constant, moving reminder of why this costs more.">
@@ -54,8 +56,25 @@
   <div class="stitch"></div>
 </header>
 
+<!-- 3a. Christmas hero (seasonal takeover, Nov to Dec 24) -->
+<section class="hero-xmas xmas-only" data-note="Seasonal takeover, matching what the live site is doing right now (stockings are the lead banner). Same brand promise, holiday wrapper: the generational story is even stronger at Christmas. Swap back to the year-round hero on Dec 26 with the toggle at the bottom of the screen.">
+  <div class="hx-copy">
+    <p class="eyebrow">Christmas at Saddleback</p>
+    <h1><span class="l1">Hang one</span> <em class="l3">they’ll fight over.</em></h1>
+    <p class="hero-sub">Full-grain leather stockings, stitched the same stubborn way as our bags. Hang it this year. Hand it down in forty.</p>
+    <div class="hero-ctas">
+      <a href="#xmas-shop" class="btn btn-leather">Shop Stockings</a>
+      <a href="#gifts" class="btn btn-ghost">Shop the Gift Guide</a>
+    </div>
+    <p class="hero-trust"><span><i class="stars-sm">★★★★★</i> 6,800+ reviews</span><span>Order early for Christmas</span></p>
+  </div>
+  <div class="hx-img">
+    <img src="img/x_stock-4.jpg" alt="A dad in a plaid robe helps his daughters open a leather Christmas stocking by the tree">
+  </div>
+</section>
+
 <!-- 3. Hero -->
-<section class="hero" data-note="One big, confident promise instead of a rotating carousel. Carousels split attention; Saddleback's humor and warranty are the hook, so they lead.">
+<section class="hero ever-only" data-note="One big, confident promise instead of a rotating carousel. Carousels split attention; Saddleback's humor and warranty are the hook, so they lead.">
   <img class="hero-img" src="img/tweed.jpg" alt="A man in a tweed cap carrying a large leather backpack looks over a field of tall grass and pine trees">
   <div class="hero-shade"></div>
   <div class="hero-content">
@@ -71,7 +90,7 @@
   <div class="seal" aria-hidden="true">
     <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
       <circle cx="100" cy="100" r="96" class="seal-ring"/><circle cx="100" cy="100" r="62" class="seal-inner"/>
-      <text class="seal-text"><textPath href="#circ">100 YEAR WARRANTY ✦ NO BREAKABLE PARTS ✦ </textPath></text>
+      <text class="seal-text"><textPath href="#circ" textLength="489" lengthAdjust="spacing">100 YEAR WARRANTY ✦ NO BREAKABLE PARTS ✦&#160;</textPath></text>
     </svg>
     <div class="seal-center"><b>100</b><span>Years</span></div>
   </div>
@@ -87,6 +106,18 @@
   <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><p><b>No Breakable Parts</b><span>No zippers to blow out.</span></p></div>
   <div><svg viewBox="0 0 24 24"><path d="M7 3c1.5 1 3.3 1.5 5 1.5S15.5 4 17 3c.5 2 1.8 3 3 3.5-.8 2-.8 4 0 6-1.2.5-2.5 1.5-3 3.5-1.5-1-3.3-1.5-5-1.5S8.5 15 7 16c-.5-2-1.8-3-3-3.5.8-2 .8-4 0-6C5.2 6 6.5 5 7 3z"/><path d="M9 21h6" stroke-dasharray="1.5 1.5"/></svg><p><b>Full-Grain Only</b><span>The toughest cut of the hide.</span></p></div>
   <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg><p><b>Business With a Mission</b><span>Profits fund work in East Africa.</span></p></div>
+</section>
+
+<!-- 4a. Christmas shop -->
+<section class="xmas-shop xmas-only" id="xmas-shop" data-note="The live homepage's stocking push, upgraded: every active, in-stock Christmas item in one row with real prices from Shopify. Stockings plus ornaments build an easy add-on order.">
+  <div class="section-head"><div><p class="eyebrow dark">The Christmas Shop</p><h2>Deck the halls in full-grain.</h2></div><a href="#" class="link-arrow">Shop all Christmas →</a></div>
+  <div class="xs-grid">
+    <a href="#" class="xs-card"><div class="xs-media"><span class="badge">Back for the season</span><img src="img/x_stock-8.jpg" alt="Leather Christmas stockings in tobacco and black beside wrapped presents" loading="lazy"></div><h3>Leather Christmas Stocking</h3><p>Tobacco, Chestnut, Dark Coffee Brown, Black</p><span class="price">$79</span></a>
+    <a href="#" class="xs-card"><div class="xs-media"><img src="img/x_red-0.jpg" alt="Red leather Christmas stocking hanging on a brick fireplace" loading="lazy"></div><h3>Red Leather Stocking</h3><p>Classic Christmas red</p><span class="price">$79</span></a>
+    <a href="#" class="xs-card"><div class="xs-media"><img src="img/x_snow-2.jpg" alt="Leather snowflake ornament on a frosted Christmas tree" loading="lazy"></div><h3>Snowflake Ornament Set</h3><p>Set of three</p><span class="price">$39</span></a>
+    <a href="#" class="xs-card"><div class="xs-media"><img src="img/x_star-0.jpg" alt="Three leather Christmas stars on a mantel" loading="lazy"></div><h3>Christmas Leather Star</h3><p>Mantel or tree topper</p><span class="price">$49</span></a>
+    <a href="#" class="xs-card"><div class="xs-media"><img src="img/x_stand-0.jpg" alt="Three leather Christmas trees on a coffee table" loading="lazy"></div><h3>Leather Christmas Trees</h3><p>Set of three</p><span class="price">$49</span></a>
+  </div>
 </section>
 
 <!-- 4. Category rail -->
@@ -119,7 +150,7 @@
 </section>
 
 <!-- 5b. Gift guide -->
-<section class="gifts" data-note="It's December. Gift shoppers convert on price tiers plus a clear shipping deadline. Add the exact carrier cutoff date here once confirmed. Every product and price here is live and in stock in Shopify.">
+<section class="gifts" id="gifts" data-note="It's December. Gift shoppers convert on price tiers plus a clear shipping deadline. Add the exact carrier cutoff date here once confirmed. Every product and price here is live and in stock in Shopify.">
   <div class="gift-hero">
     <img src="img/g_toiletry.jpg" alt="A man handing a leather toiletry bag to a woman as a Christmas gift" loading="lazy">
     <div class="gift-hero-copy"><p class="eyebrow">The Gift Guide</p><h2>Give something they’ll fight over.</h2><p>Most gifts are forgotten by February. This one ends up in somebody’s will.</p><span class="cutoff"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg>Order early for Christmas</span></div>

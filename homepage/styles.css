@@ -454,3 +454,58 @@ p,blockquote,li{text-wrap:pretty;hanging-punctuation:first}
 .card .meta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .story-img>img{object-position:82% 50%}
 @media (max-width:860px){.card .meta{min-height:3.9em;-webkit-line-clamp:3}}
+
+/* === Seasonal mode === */
+body.season-xmas .ever-only{display:none!important}
+body:not(.season-xmas) .xmas-only{display:none!important}
+.hero-xmas{display:grid;grid-template-columns:44% 56%;min-height:min(84vh,780px);background:#14231b;color:#fff;overflow:hidden}
+.hero-xmas::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 30%,rgba(201,162,74,.14),transparent 45%);pointer-events:none}
+.hx-copy{position:relative;display:flex;flex-direction:column;justify-content:center;padding:60px clamp(32px,5vw,80px)}
+.hx-copy h1{font-size:clamp(2.6rem,4.6vw,5rem);font-weight:900;line-height:.98;animation:rise .9s .1s both}
+.hx-copy h1 .l1{white-space:nowrap}
+.hx-copy h1 .l3{display:block;white-space:nowrap;margin-top:.06em;color:var(--brass)}
+.hx-copy .hero-sub{max-width:28rem}
+.hx-img{position:relative}
+.hx-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 40%;animation:slowzoom 18s ease-out forwards}
+.hx-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#14231b 0,rgba(20,35,27,0) 18%)}
+.xmas-shop{padding:80px 48px 40px;max-width:1440px;margin:0 auto}
+.xs-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.xs-card{display:block}
+.xs-media{position:relative;aspect-ratio:4/5;overflow:hidden;margin-bottom:14px}
+.xs-media img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.xs-card:hover img{transform:scale(1.06)}
+.xs-media .badge{position:absolute;top:10px;left:10px;z-index:2;background:#8b1e1e;color:#fff;font-family:var(--label);text-transform:uppercase;letter-spacing:.14em;font-size:.66rem;padding:5px 9px}
+.xs-card h3{font-size:1.1rem}
+.xs-card p{font-size:.8rem;color:var(--muted);margin:4px 0 8px}
+.xs-card .price{font-family:var(--serif);font-weight:700;font-size:1.1rem}
+.season-toggle{position:fixed;left:200px;bottom:18px;z-index:120;display:flex;background:#fff;border-radius:30px;padding:4px;box-shadow:0 10px 30px -8px rgba(0,0,0,.45)}
+.season-toggle button{padding:8px 14px;border-radius:24px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.season-toggle button.on{background:var(--ink);color:#fff}
+@media (max-width:1180px){.xs-grid{grid-template-columns:repeat(5,220px);overflow-x:auto;padding-bottom:8px}}
+@media (max-width:860px){
+  .hero-xmas{grid-template-columns:1fr;min-height:0}
+  .hx-img{order:-1;height:340px}
+  .hx-img::after{background:linear-gradient(0deg,#14231b 0,rgba(20,35,27,0) 30%)}
+  .hx-copy{padding:10px 22px 50px}
+  .hx-copy h1{font-size:clamp(2.3rem,11vw,3.4rem)}
+  .xmas-shop{padding:60px 0 20px}.xmas-shop .section-head,.xs-grid{padding:0 18px}
+  .xs-grid{grid-template-columns:repeat(5,62%)}
+  .season-toggle{left:auto;right:12px;bottom:84px}
+  .season-toggle button{padding:7px 11px;font-size:.72rem}
+}
+
+/* Preview controls: floating on desktop, inline top bar on phones so nothing covers the hero */
+.preview-bar{position:fixed;left:18px;bottom:18px;z-index:120;display:flex;gap:10px;align-items:center}
+.preview-bar .season-toggle,.preview-bar .notes-toggle{position:static}
+.pb-label{display:none}
+@media (max-width:860px){
+  .preview-bar{position:static;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0e0a07;color:#cbb892;padding:8px 12px;border-bottom:1px solid rgba(201,162,92,.25)}
+  .pb-label{display:block;font-family:var(--label);text-transform:uppercase;letter-spacing:.18em;font-size:.6rem;opacity:.75}
+  .preview-bar .season-toggle,.preview-bar .notes-toggle{position:static;box-shadow:none;left:auto;right:auto;bottom:auto}
+  .preview-bar .season-toggle{background:rgba(255,255,255,.08);padding:3px;margin-left:auto}
+  .preview-bar .season-toggle button{color:#cbb892;padding:5px 10px;font-size:.68rem}
+  .preview-bar .season-toggle button.on{background:var(--brass);color:#1a120b}
+  .preview-bar .notes-toggle{padding:6px 10px;background:rgba(255,255,255,.08);color:#cbb892}
+  .preview-bar .notes-toggle::after{font-size:.68rem}
+}
+@media (max-width:400px){.pb-label{display:none}.preview-bar .season-toggle{margin-left:0}}
