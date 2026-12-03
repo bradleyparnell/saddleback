@@ -509,3 +509,42 @@ body:not(.season-xmas) .xmas-only{display:none!important}
   .preview-bar .notes-toggle::after{font-size:.68rem}
 }
 @media (max-width:400px){.pb-label{display:none}.preview-bar .season-toggle{margin-left:0}}
+
+/* === Christmas hero v2: cinematic full-bleed with feathered gradient === */
+.hero-xmas{position:relative;display:block;min-height:min(86vh,800px);background:#1a2219;isolation:isolate}
+.hero-xmas::before{z-index:1;background:
+  radial-gradient(ellipse 55% 60% at 22% 52%,rgba(214,150,60,.20),transparent 70%),
+  radial-gradient(ellipse 40% 50% at 8% 100%,rgba(120,30,25,.22),transparent 70%)}
+.hero-xmas .hx-img{position:absolute;top:0;right:0;bottom:0;width:68%;z-index:0}
+.hero-xmas .hx-img>img{object-position:30% 42%}
+.hero-xmas .hx-img::after{background:
+  linear-gradient(90deg,#1a2219 0%,rgba(26,34,25,.92) 10%,rgba(26,34,25,.62) 22%,rgba(26,34,25,.28) 34%,rgba(26,34,25,0) 48%),
+  linear-gradient(0deg,rgba(12,16,11,.65) 0%,rgba(12,16,11,0) 28%),
+  linear-gradient(180deg,rgba(12,16,11,.35) 0%,rgba(12,16,11,0) 16%)}
+.hx-grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-xmas .hx-copy{position:relative;z-index:2;max-width:min(46%,640px);min-height:inherit;padding:80px clamp(32px,5vw,88px)}
+.hx-eyebrow{display:flex;align-items:center;gap:14px;color:#e2c27a}
+.hx-eyebrow::before{content:"";width:38px;height:1px;background:linear-gradient(90deg,transparent,#e2c27a)}
+.hx-eyebrow::after{content:"\2726";font-size:.7rem;opacity:.8}
+.hero-xmas h1{text-shadow:0 6px 40px rgba(0,0,0,.45)}
+.hero-xmas h1 .l1{color:#f6eedf}
+.hero-xmas h1 .l3{background:linear-gradient(100deg,#b8862f 0%,#f3d58a 38%,#d6ae55 58%,#f0d189 82%,#b8862f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 24px rgba(0,0,0,.4));padding:0 .08em .14em 0;margin-bottom:-.14em}
+.hero-xmas .hero-sub{color:#efe6d6;opacity:.92;max-width:27rem}
+.hero-xmas .hero-trust{color:#e7dcc8}
+.hx-chip{position:absolute;right:28px;bottom:28px;z-index:3;display:flex;gap:12px;align-items:center;padding:8px 18px 8px 8px;background:rgba(20,15,10,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(226,194,122,.35);border-radius:4px;color:#f6eedf;animation:rise 1s .9s both;transition:background .3s}
+.hx-chip:hover{background:rgba(20,15,10,.82)}
+.hero-xmas .hx-chip img{position:static;inset:auto;width:56px;height:56px;flex:none;object-fit:cover;border-radius:2px;animation:none}
+.hx-chip span{display:flex;flex-direction:column;line-height:1.25}
+.hx-chip small{font-family:var(--label);text-transform:uppercase;letter-spacing:.18em;font-size:.6rem;color:#e2c27a}
+.hx-chip b{font-family:var(--serif);font-size:.98rem}
+.hx-chip em{font-style:normal;font-size:.8rem;opacity:.85}
+@media (max-width:1100px){.hero-xmas .hx-copy{max-width:52%}.hero-xmas .hx-img{width:72%}}
+@media (max-width:860px){
+  .hero-xmas{min-height:0;display:flex;flex-direction:column}
+  .hero-xmas .hx-img{order:-1;position:relative;width:100%;height:400px}
+  .hero-xmas .hx-img>img{object-position:40% 40%}
+  .hero-xmas .hx-img::after{background:linear-gradient(0deg,#1a2219 0%,rgba(26,34,25,.85) 14%,rgba(26,34,25,0) 48%),linear-gradient(180deg,rgba(12,16,11,.35) 0,rgba(12,16,11,0) 18%)}
+  .hero-xmas::before{background:radial-gradient(ellipse 90% 40% at 30% 62%,rgba(214,150,60,.16),transparent 70%)}
+  .hero-xmas .hx-copy{max-width:none;min-height:0;margin-top:-70px;padding:0 22px 50px}
+  .hx-chip{display:none}
+}
