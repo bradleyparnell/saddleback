@@ -410,3 +410,4 @@ body.notes-on .ticker .note-badge{position:fixed;top:auto;bottom:80px;left:18px;
   .hero-trust{font-size:.78rem}
   .per-year{text-align:left}
 }
+@media (max-width:860px){.notes-toggle{font-size:0;gap:0;padding:12px;bottom:84px;left:12px}.notes-toggle .dot{width:12px;height:12px}.notes-toggle::after{content:"Notes";font-size:.72rem;margin-left:6px}}
