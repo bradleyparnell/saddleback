@@ -139,7 +139,7 @@ $$(orphanSel).forEach(noOrphan);
 new MutationObserver(()=>$$('#finderBody h3,#finderBody p,#anatomyDetail h4,#anatomyDetail p').forEach(noOrphan)).observe(document.body,{childList:true,subtree:true});
 
 // Season preview toggle
-const TICK={xmas:'Leather Christmas stockings are back for the season',ever:'Gifts that outlive the wrapping paper'};
+const TICK={xmas:'Christmas promo: a $50 e-gift card with every $250 to $499 order, two with $500 to $999. Tiers up to $2K',ever:'Gifts that outlive the wrapping paper'};
 $$('.season-toggle button').forEach(b=>b.addEventListener('click',()=>{
   $$('.season-toggle button').forEach(x=>x.classList.toggle('on',x===b));
   document.body.classList.toggle('season-xmas',b.dataset.s==='xmas');

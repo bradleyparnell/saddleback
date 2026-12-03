@@ -552,3 +552,11 @@ body:not(.season-xmas) .xmas-only{display:none!important}
 @media (max-width:860px){.hero-xmas .hx-copy h1{font-size:clamp(2.3rem,11vw,3.4rem)}}
 @media (max-width:860px){.patina-wrap{aspect-ratio:4/3.6}.patina-wrap img{object-position:72% 45%}.patina-copy h2{font-size:clamp(1.7rem,7.4vw,2.3rem)}}
 .site-header .logo-tag{z-index:6}.site-header .stitch{z-index:1}
+/* Christmas header (matches live site's evergreen header) */
+body.season-xmas .site-header{background:linear-gradient(180deg,rgba(20,14,10,.55) 0%,rgba(20,14,10,.35) 45%,rgba(20,14,10,.7) 100%),url(img/xmas-texture.jpg) center/auto 100% repeat-x,#1d2a1f}
+body.season-xmas .site-header.scrolled{background:linear-gradient(180deg,rgba(20,14,10,.65),rgba(20,14,10,.75)),url(img/xmas-texture.jpg) center/auto 140% repeat-x,#1d2a1f}
+body.season-xmas .main-nav a,body.season-xmas .header-tools{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.6)}
+body.season-xmas .header-tools svg{filter:drop-shadow(0 1px 3px rgba(0,0,0,.9))}
+body.season-xmas .ticker{background:#5a1a12}
+body.season-xmas .ticker .hl{color:#f3d58a}
+@media (max-width:860px){.hero-xmas .hx-copy h1{font-size:clamp(2rem,9.4vw,3.2rem)}}
